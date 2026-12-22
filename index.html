@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Archive: Episode 1</title>
+<title>Moments in Time: Episode 1</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background:#000; color:#d4d4d8; font-family:system-ui,sans-serif; }
@@ -31,10 +31,9 @@
 <audio id="audio" loop></audio>
 
 <script>
-// Keep this song next to index.html
 
 const scenes = {
-  home: { title: "The Archive", text: ["Episode 1: a story you might recognise."],
+  home: { title: "Moments in Time", text: ["Episode 1: a story you might recognise."],
     choices: [["Press play", "shoes"]] },
 
   shoes: { when: "17 December, Woolworths", title: "The shoe aisle",
@@ -42,19 +41,19 @@ const scenes = {
     choices: [["Turn around", "waffle"], ["Keep browsing", null, "He picks up a much uglier pair. You have to turn around now."]] },
 
   waffle: { when: "17 December, Milky Lane", title: "The order",
-    text: ["After a hello and a hug, you’re at the table. What are we having?"],
+    text: ["You're at the table. What are we having?"],
     choices: [["Biscoff waffle with ice cream on top", "bench"], ["Something else", null, "Nice try. We both know what you ordered."]] },
-
+ 
   bench: { when: "17 December, the bench", title: "Waiting for your Uber",
-    text: ["We caught up on life, swapped funny stories, and now the car is almost here."],
+    text: ["You're laughing at izibira zala couple and try putting him on your photo taking program. The car is almost here."],
     choices: [["Hug goodbye", "walk"], ["Cancel the Uber", null, "The writers say there has to be a next scene. Hug him goodbye."]] },
 
   walk: { when: "19 December, our streets", title: "The walk",
     text: ["Somewhere along the way, he stops and asks.", "“Will you be my girlfriend?”"],
-    choices: [["Yes", "finale"], ["Why did you take so long to ask?", null, "I didn’t want to seem like I was rushing. And I didn’t want to ask over the phone. I wanted to be there for the moment."]] },
+    choices: [["Yes", "finale"], ["Why did you take so long to ask?", null, "I didn’t want to seem like I was rushing, and I didn’t want to ask over the phone. I wanted to be there for the moment."]] },
 
   finale: { when: "25 December", title: "Merry Christmas",
-    text: ["And a happy new year, my girlfriend.", "My favourite episode so far is the one where you said yes.", "To be continued…"],
+    text: ["And a happy new year, boo.","To be continued…"],
     choices: [["Watch again", "home"]] }
 };
 
