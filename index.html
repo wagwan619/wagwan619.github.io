@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archive: Episode 1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background:#000; color:#d4d4d8; font-family:system-ui,sans-serif; }
+  main { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1.5rem 6rem; }
+  #scene { width:100%; max-width:32rem; animation:reveal 1.4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes reveal { from { opacity:0; transform:scale(.95) translateY(16px); } }
+  .when { color:#a1a1aa; font-size:.9rem; margin-bottom:.75rem; }
+  h1 { font:400 2.2rem/1.2 Georgia,serif; color:#fff; margin-bottom:1.5rem; }
+  p { font:1.1rem/1.7 Georgia,serif; margin-bottom:1rem; }
+  .note { color:#fbbf24; font-style:italic; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .choice { display:block; width:100%; margin-top:.9rem; padding:1rem; background:#09090b; border:1px solid #3f3f46; transition:.3s; }
+  .choice:hover, .choice:focus-visible { border-color:#fbbf24; color:#fbbf24; }
+  #music { position:fixed; bottom:1.5rem; right:1.5rem; width:3rem; height:3rem; border-radius:50%; background:#09090b; border:1px solid #3f3f46; color:#f59e0b; font-size:1.4rem; }
+  #music span { display:block; animation:spin 4s linear infinite; }
+  #music.paused { opacity:.5; }
+  #music.paused span { animation-play-state:paused; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<main><div id="scene" aria-live="polite"></div></main>
+<button id="music" hidden aria-label="Play or pause music"><span>♪</span></button>
+<audio id="audio" loop></audio>
+
+<script>
+// Keep this song next to index.html
+
+const scenes = {
+  home: { title: "The Archive", text: ["Episode 1: a story you might recognise."],
+    choices: [["Press play", "shoes"]] },
+
+  shoes: { when: "17 December, Woolworths", title: "The shoe aisle",
+    text: ["You’re browsing for sandals. Someone walks up behind you and picks up a pair.", "“These would look good.”"],
+    choices: [["Turn around", "waffle"], ["Keep browsing", null, "He picks up a much uglier pair. You have to turn around now."]] },
+
+  waffle: { when: "17 December, Milky Lane", title: "The order",
+    text: ["After a hello and a hug, you’re at the table. What are we having?"],
+    choices: [["Biscoff waffle with ice cream on top", "bench"], ["Something else", null, "Nice try. We both know what you ordered."]] },
+
+  bench: { when: "17 December, the bench", title: "Waiting for your Uber",
+    text: ["We caught up on life, swapped funny stories, and now the car is almost here."],
+    choices: [["Hug goodbye", "walk"], ["Cancel the Uber", null, "The writers say there has to be a next scene. Hug him goodbye."]] },
+
+  walk: { when: "19 December, our streets", title: "The walk",
+    text: ["Somewhere along the way, he stops and asks.", "“Will you be my girlfriend?”"],
+    choices: [["Yes", "finale"], ["Why did you take so long to ask?", null, "I didn’t want to seem like I was rushing. And I didn’t want to ask over the phone. I wanted to be there for the moment."]] },
+
+  finale: { when: "25 December", title: "Merry Christmas",
+    text: ["And a happy new year, my girlfriend.", "My favourite episode so far is the one where you said yes.", "To be continued…"],
+    choices: [["Watch again", "home"]] }
+};
+
+const sceneEl = document.getElementById("scene");
+const audio = document.getElementById("audio");
+audio.src = "finale.mp3";
+const music = document.getElementById("music");
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function play() {
+  audio.play().then(() => music.classList.remove("paused"))
+    .catch(() => music.classList.add("paused"));
+}
+
+function show(name) {
+  const s = scenes[name];
+  if (name !== "home" && music.hidden) {
+    music.hidden = false;
+    play();
+  }
+  sceneEl.replaceChildren();
+  if (s.when) sceneEl.append(el("div", s.when, "when"));
+  sceneEl.append(el("h1", s.title), ...s.text.map(t => el("p", t)));
+  const note = el("p", "", "note");
+  sceneEl.append(note);
+  s.choices.forEach(([label, next, reply]) => {
+    const b = el("button", label, "choice");
+    b.onclick = () => {
+      if (next) return show(next);
+      note.textContent = reply;
+      b.remove();
+    };
+    sceneEl.append(b);
+  });
+  sceneEl.style.animation = "none";
+  void sceneEl.offsetWidth;
+  sceneEl.style.animation = "";
+}
+
+music.onclick = () => {
+  if (audio.paused) play();
+  else { audio.pause(); music.classList.add("paused"); }
+};
+
+show("home");
+</script>
+</body>
+</html>
